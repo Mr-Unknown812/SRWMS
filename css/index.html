@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title> SRWMS - Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="nav">
+    <div class="logo"> SRWMS</div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="customer.html">Customer</a>
+      <a href="technician.html">Technician</a>
+      <a href="manager.html">Manager</a>
+      <span id="userInfo" class="badge">Guest</span>
+      <a href="login.html">Login/Register</a>
+      <button class="btn-small" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <h1>Service Request & Work Order Management System</h1>
+      <p class="muted">First register accounts on Login/Register page for Customer, Technician, and Manager.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div>Total</div><div id="statTotal" class="stat-num">0</div></div>
+      <div class="card"><div>Pending</div><div id="statPending" class="stat-num">0</div></div>
+      <div class="card"><div>Overdue</div><div id="statOverdue" class="stat-num">0</div></div>
+      <div class="card"><div>Completed</div><div id="statDone" class="stat-num">0</div></div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script>showNavUser(); renderStats();</script>
+</body>
+</html>
