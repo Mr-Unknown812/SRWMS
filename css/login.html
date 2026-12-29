@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SRWMS - Login & Register</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="nav">
+    <div class="logo"> SRWMS</div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <span id="userInfo" class="badge">Guest</span>
+    </div>
+  </div>
+
+  <div class="wrap two-col">
+    <form class="card" onsubmit="loginAccount(event)">
+      <h2>Login</h2>
+      <label>Username or Email</label>
+      <input id="loginId" required>
+      <label>Password</label>
+      <input id="loginPass" type="password" required>
+      <button class="btn" type="submit">Login</button>
+    </form>
+
+    <form class="card" onsubmit="registerAccount(event)">
+      <h2>Create Account</h2>
+      <label>Username</label>
+      <input id="regUser" required>
+      <label>Email</label>
+      <input id="regEmail" type="email" required>
+      <label>Password</label>
+      <input id="regPass" type="password" required>
+      <label>Role</label>
+      <select id="regRole">
+        <option>Customer</option>
+        <option>Technician</option>
+        <option>Manager</option>
+      </select>
+      <button class="btn gold" type="submit">Register</button>
+    </form>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script>showNavUser();</script>
+</body>
+</html>
