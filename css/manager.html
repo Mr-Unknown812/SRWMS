@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manager -  SRWMS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="nav">
+    <div class="logo"> SRWMS</div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="customer.html">Customer</a>
+      <a href="technician.html">Technician</a>
+      <a href="manager.html">Manager</a>
+      <span id="userInfo" class="badge">Guest</span>
+      <button class="btn-small" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="grid">
+      <div class="card"><div>Total</div><div id="statTotal" class="stat-num">0</div></div>
+      <div class="card"><div>Pending</div><div id="statPending" class="stat-num">0</div></div>
+      <div class="card"><div>Overdue</div><div id="statOverdue" class="stat-num">0</div></div>
+      <div class="card"><div>Completed</div><div id="statDone" class="stat-num">0</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Dispatch & Reports</h2>
+      <select id="statusFilter" onchange="renderManagerTable()" style="width:200px;display:inline-block">
+        <option>All</option><option>Open</option><option>Assigned</option><option>In Progress</option><option>Completed</option><option>Overdue</option>
+      </select>
+      <button class="btn-small" onclick="downloadCSV()">Export CSV</button>
+      <table>
+        <thead><tr><th>ID</th><th>Client</th><th>Assign Tech</th><th>Status</th><th>Feedback</th></tr></thead>
+        <tbody id="managerRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script>if (checkRole(["Manager"])) { renderStats(); renderManagerTable(); }</script>
+</body>
+</html>
