@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Technician -  SRWMS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="nav">
+    <div class="logo"> SRWMS</div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="customer.html">Customer</a>
+      <a href="technician.html">Technician</a>
+      <a href="manager.html">Manager</a>
+      <span id="userInfo" class="badge">Guest</span>
+      <button class="btn-small" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <h2>Assigned Work Orders</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Tech</th><th>Job</th><th>Status</th><th>Update</th></tr></thead>
+        <tbody id="techRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script>if (checkRole(["Technician", "Manager"])) { renderTechTable(); }</script>
+</body>
+</html>
