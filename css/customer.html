@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Customer - SRWMS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="nav">
+    <div class="logo"> SRWMS</div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="customer.html">Customer</a>
+      <a href="technician.html">Technician</a>
+      <a href="manager.html">Manager</a>
+      <span id="userInfo" class="badge">Guest</span>
+      <button class="btn-small" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="wrap two-col">
+    <form class="card" onsubmit="addRequest(event)">
+      <h2>Submit Service Request</h2>
+      <label>Client / Company Name</label>
+      <input id="clientName" required>
+      <label>Category</label>
+      <select id="category"><option>HVAC</option><option>Electrical</option><option>IT</option></select>
+      <label>Priority</label>
+      <select id="priority"><option>Normal</option><option>High</option><option>Critical</option></select>
+      <label>Issue Details</label>
+      <textarea id="issue" required></textarea>
+      <button class="btn" type="submit">Submit</button>
+    </form>
+
+    <div class="card">
+      <h2>My Requests & Feedback</h2>
+      <input id="searchBox" placeholder="Search WO-101 or client..." oninput="renderCustomerTable()">
+      <table>
+        <thead><tr><th>ID</th><th>Details</th><th>Tech</th><th>Status</th><th>Feedback</th></tr></thead>
+        <tbody id="customerRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script>if (checkRole(["Customer", "Manager"])) { renderStats(); renderCustomerTable(); }</script>
+</body>
+</html>
